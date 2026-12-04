@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinkit - Clone</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --green:#0c831f;
+    --yellow:#f8cb46;
+    --text:#1f1f1f;
+    --muted:#7e808c;
+    --line:#efeff4;
+  }
+
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:#fff;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  .shell{max-width:1280px;margin:0 auto;padding:0 16px;}
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .header-inner{display:flex;align-items:center;gap:24px;height:76px;}
+  .logo{font-size:28px;font-weight:800;color:var(--yellow);letter-spacing:-1px;}
+  .logo span{color:var(--green);}
+  .loc-title{font-size:14px;font-weight:700;line-height:1.2;}
+  .loc-sub{font-size:12px;color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .search-box{
+    flex:1;background:#f8f8f8;border:1px solid var(--line);border-radius:8px;
+    display:flex;align-items:center;gap:10px;padding:11px 14px;color:var(--muted);font-size:14px;
+  }
+  .search-box input{border:0;background:transparent;outline:none;width:100%;font-size:14px;}
+  .login-link{font-size:16px;font-weight:500;white-space:nowrap;}
+  .cart-btn{
+    background:var(--green);color:#fff;border:0;border-radius:6px;
+    padding:12px 18px;font-size:15px;font-weight:600;white-space:nowrap;
+    display:flex;align-items:center;gap:8px;
+  }
+  .cart-btn svg{width:20px;height:20px;}
+
+  /* ---------- BANNERS ---------- */
+  .hero{
+    border-radius:14px;overflow:hidden;margin-top:18px;
+    background:linear-gradient(100deg,#2e7d32 0%,#4caf50 45%,#8bc34a 100%);
+    color:#fff;padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .hero h1{font-size:34px;font-weight:800;margin:0 0 8px;}
+  .hero p{font-size:16px;margin:0 0 18px;opacity:.95;max-width:420px;}
+  .hero .btn-light{font-weight:600;border-radius:6px;padding:8px 18px;}
+  .hero-art{display:flex;gap:10px;}
+  .hero-art svg{width:62px;height:62px;}
+
+  .promo{border-radius:12px;padding:22px;height:100%;color:#fff;display:flex;flex-direction:column;justify-content:space-between;}
+  .promo h5{font-weight:800;font-size:20px;line-height:1.25;}
+  .promo small{display:block;opacity:.9;margin-bottom:14px;}
+  .promo .btn{background:#fff;color:#111;font-size:13px;font-weight:600;border-radius:6px;padding:6px 16px;align-self:flex-start;}
+  .promo-1{background:#13c7ba;}
+  .promo-2{background:#f6c445;color:#1f1f1f;}
+  .promo-3{background:#c7d4e2;color:#1f1f1f;}
+  .promo-art{display:flex;gap:8px;margin-top:10px;}
+  .promo-art svg{width:40px;height:40px;}
+
+  /* ---------- CATEGORY GRID ---------- */
+  .cat-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin:26px 0 10px;}
+  .cat-tile{text-align:center;padding:6px 4px 10px;border-radius:10px;}
+  .cat-tile:hover{background:#fafafa;}
+  .cat-img{
+    background:#f3f6f8;border-radius:10px;height:96px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:8px;
+  }
+  .cat-img svg{width:58px;height:58px;}
+  .cat-name{font-size:12px;font-weight:500;line-height:1.3;}
+
+  /* ---------- PRODUCT ROWS ---------- */
+  .row-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px;}
+  .row-head h2{font-size:24px;font-weight:700;margin:0;}
+  .see-all{color:var(--green);font-size:16px;font-weight:600;}
+
+  .scroller{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
+  .scroller::-webkit-scrollbar{display:none;}
+
+  .p-card{
+    flex:0 0 180px;border:1px solid var(--line);border-radius:10px;
+    padding:10px;background:#fff;position:relative;
+  }
+  .p-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08);}
+  .p-img{
+    background:#f7f7f9;border-radius:8px;height:130px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:10px;
+  }
+  .p-img svg{width:92px;height:92px;}
+  .p-badge{
+    position:absolute;top:0;left:10px;z-index:2;
+    background:#256fef;color:#fff;font-size:10px;font-weight:700;
+    padding:3px 6px;border-radius:0 0 6px 6px;line-height:1.2;text-align:center;
+  }
+  .p-time{font-size:10px;font-weight:600;color:#3d4152;background:#f0f0f5;
+    display:inline-block;padding:2px 6px;border-radius:4px;margin-bottom:6px;}
+  .p-name{font-size:13px;font-weight:600;line-height:1.3;height:34px;overflow:hidden;margin-bottom:6px;}
+  .p-qty{font-size:12px;color:var(--muted);margin-bottom:10px;}
+  .p-foot{display:flex;align-items:center;justify-content:space-between;}
+  .p-price{font-size:13px;font-weight:600;}
+  .p-mrp{font-size:11px;color:var(--muted);text-decoration:line-through;display:block;font-weight:400;}
+  .add-btn{
+    border:1px solid var(--green);color:var(--green);background:#f7fff9;
+    font-size:13px;font-weight:700;border-radius:7px;padding:6px 18px;
+  }
+  .add-btn:hover{background:var(--green);color:#fff;}
+
+  /* ---------- FOOTER ---------- */
+  .footer{background:#fff;border-top:1px solid var(--line);margin-top:44px;padding:40px 0 10px;}
+  .footer h6{font-size:17px;font-weight:700;margin-bottom:16px;}
+  .footer a{display:block;color:#666;font-size:13px;margin-bottom:12px;}
+  .footer a:hover{color:var(--green);}
+  .store-badge{background:#000;color:#fff;border-radius:6px;padding:6px 12px;font-size:11px;display:inline-flex;align-items:center;gap:6px;}
+  .social{width:34px;height:34px;border-radius:50%;background:#111;color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
+  .legal{background:#fff;border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:#8a8a8a;line-height:1.7;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1100px){ .cat-grid{grid-template-columns:repeat(5,1fr);} }
+  @media (max-width:768px){
+    .header-inner{height:auto;flex-wrap:wrap;padding:12px 0;gap:12px;}
+    .search-box{order:5;flex:1 0 100%;}
+    .hero{padding:24px;flex-direction:column;align-items:flex-start;}
+    .hero h1{font-size:24px;}
+    .cat-grid{grid-template-columns:repeat(3,1fr);}
+    .row-head h2{font-size:19px;}
+  }
+</style>
+</head>
+<body>
+
+<!--
+  =========================================================================
+  PRODUCT IMAGE SPRITE
+  Every product/category picture below is drawn from one of these shapes.
+  Use it like:   <svg style="color:#e4002b"><use href="#i-pouch"></use></svg>
+  The "color" value tints the packaging, so one shape gives many products.
+
+  To swap in real photos later, replace
+      <div class="p-img"><svg ...><use href="#i-pouch"></use></svg></div>
+  with
+      <div class="p-img"><img src="milk.jpg" alt="Amul Gold Milk"></div>
+  and add:  .p-img img{max-height:120px;max-width:100%;object-fit:contain;}
+  =========================================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+  <symbol id="i-pouch" viewBox="0 0 64 64">
+    <path d="M13 16c0-1.7 1.3-3 3-3h32c1.7 0 3 1.3 3 3l-2 32c-.1 1.7-1.4 3-3 3H18c-1.6 0-3-1.3-3-3z" fill="currentColor"/>
+    <rect x="11" y="9" width="42" height="6" rx="3" fill="currentColor" opacity=".7"/>
+    <rect x="19" y="25" width="26" height="14" rx="3" fill="#fff" opacity=".92"/>
+    <rect x="23" y="29" width="18" height="2.6" rx="1.3" fill="currentColor" opacity=".55"/>
+    <rect x="26" y="34" width="12" height="2.2" rx="1.1" fill="currentColor" opacity=".35"/>
+  </symbol>
+
+  <symbol id="i-carton" viewBox="0 0 64 64">
+    <path d="M20 18h24v34a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2z" fill="currentColor"/>
+    <path d="M20 18l6-8h12l6 8z" fill="currentColor" opacity=".72"/>
+    <rect x="29" y="5" width="6" height="6" rx="1.5" fill="currentColor" opacity=".5"/>
+    <rect x="24" y="28" width="16" height="13" rx="2" fill="#fff" opacity=".92"/>
+    <rect x="27" y="32" width="10" height="2.4" rx="1.2" fill="currentColor" opacity=".5"/>
+  </symbol>
+
+  <symbol id="i-box" viewBox="0 0 64 64">
+    <rect x="10" y="20" width="44" height="26" rx="3" fill="currentColor"/>
+    <rect x="10" y="20" width="44" height="7" rx="3" fill="#000" opacity=".14"/>
+    <rect x="17" y="30" width="23" height="11" rx="2" fill="#fff" opacity=".92"/>
+    <rect x="20" y="34" width="15" height="2.4" rx="1.2" fill="currentColor" opacity=".5"/>
+  </symbol>
+
+  <symbol id="i-tub" viewBox="0 0 64 64">
+    <path d="M18 22h28l-3 28a3 3 0 0 1-3 2.6H24a3 3 0 0 1-3-2.6z" fill="currentColor"/>
+    <rect x="15" y="15" width="34" height="8" rx="3" fill="currentColor" opacity=".68"/>
+    <rect x="24" y="31" width="16" height="11" rx="2" fill="#fff" opacity=".92"/>
+  </symbol>
+
+  <symbol id="i-eggs" viewBox="0 0 64 64">
+    <ellipse cx="22" cy="28" rx="7" ry="9" fill="#fff8ec" stroke="currentColor" stroke-width="1.5"/>
+    <ellipse cx="32" cy="25" rx="7" ry="9" fill="#fff8ec" stroke="currentColor" stroke-width="1.5"/>
+    <ellipse cx="42" cy="28" rx="7" ry="9" fill="#fff8ec" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="10" y="33" width="44" height="16" rx="4" fill="currentColor"/>
+    <rect x="16" y="38" width="32" height="3" rx="1.5" fill="#fff" opacity=".5"/>
+  </symbol>
+
+  <symbol id="i-snack" viewBox="0 0 64 64">
+    <rect x="16" y="13" width="32" height="38" fill="currentColor"/>
+    <rect x="13" y="7" width="38" height="7" rx="1.5" fill="currentColor" opacity=".7"/>
+    <rect x="13" y="50" width="38" height="7" rx="1.5" fill="currentColor" opacity=".7"/>
+    <circle cx="32" cy="31" r="10" fill="#fff" opacity=".92"/>
+    <circle cx="32" cy="31" r="5.5" fill="currentColor" opacity=".45"/>
+  </symbol>
+
+  <symbol id="i-standpouch" viewBox="0 0 64 64">
+    <path d="M17 14h30v34a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" fill="currentColor"/>
+    <rect x="15" y="7" width="34" height="8" rx="2" fill="currentColor" opacity=".7"/>
+    <rect x="23" y="25" width="18" height="15" rx="3" fill="#fff" opacity=".92"/>
+    <circle cx="32" cy="32" r="4" fill="currentColor" opacity=".4"/>
+  </symbol>
+
+  <symbol id="i-booklet" viewBox="0 0 64 64">
+    <rect x="16" y="15" width="32" height="34" rx="3" fill="currentColor"/>
+    <rect x="16" y="15" width="32" height="10" rx="3" fill="#fff" opacity=".88"/>
+    <rect x="21" y="31" width="22" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+    <rect x="21" y="38" width="14" height="3" rx="1.5" fill="#fff" opacity=".5"/>
+  </symbol>
+
+  <symbol id="i-cone" viewBox="0 0 64 64">
+    <path d="M45 9l8 7-31 39-9-6z" fill="currentColor"/>
+    <path d="M45 9l8 7-9 11-8-6z" fill="#fff" opacity=".6"/>
+    <path d="M22 55l-9-6 4-5 8 6z" fill="#3d3d3d" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-roll" viewBox="0 0 64 64">
+    <rect x="8" y="24" width="48" height="19" rx="9.5" fill="currentColor"/>
+    <rect x="25" y="24" width="15" height="19" fill="#fff" opacity=".88"/>
+    <rect x="28" y="30" width="9" height="2.6" rx="1.3" fill="currentColor" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-jar" viewBox="0 0 64 64">
+    <rect x="20" y="19" width="24" height="34" rx="4" fill="currentColor"/>
+    <rect x="22" y="10" width="20" height="10" rx="3" fill="currentColor" opacity=".62"/>
+    <rect x="24" y="29" width="16" height="13" rx="2" fill="#fff" opacity=".92"/>
+  </symbol>
+
+  <symbol id="i-bottle" viewBox="0 0 64 64">
+    <rect x="27" y="5" width="10" height="7" rx="1.5" fill="currentColor" opacity=".6"/>
+    <path d="M27 12h10l5 9v29a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5V21z" fill="currentColor"/>
+    <rect x="22" y="26" width="20" height="15" rx="2" fill="#fff" opacity=".93"/>
+    <rect x="26" y="31" width="12" height="2.6" rx="1.3" fill="currentColor" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-multipack" viewBox="0 0 64 64">
+    <rect x="14" y="12" width="8" height="14" rx="2" fill="currentColor"/>
+    <rect x="28" y="12" width="8" height="14" rx="2" fill="currentColor"/>
+    <rect x="42" y="12" width="8" height="14" rx="2" fill="currentColor"/>
+    <rect x="8" y="22" width="48" height="27" rx="3" fill="currentColor" opacity=".82"/>
+    <rect x="18" y="31" width="28" height="9" rx="2" fill="#fff" opacity=".88"/>
+  </symbol>
+
+  <symbol id="i-icebag" viewBox="0 0 64 64">
+    <path d="M15 14h34v34a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5z" fill="currentColor" opacity=".45"/>
+    <rect x="21" y="23" width="9" height="9" rx="2" fill="#fff"/>
+    <rect x="34" y="28" width="9" height="9" rx="2" fill="#fff"/>
+    <rect x="25" y="38" width="9" height="9" rx="2" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-spray" viewBox="0 0 64 64">
+    <rect x="27" y="4" width="10" height="9" rx="2" fill="currentColor" opacity=".6"/>
+    <rect x="24" y="12" width="16" height="45" rx="5" fill="currentColor"/>
+    <rect x="27" y="24" width="10" height="21" rx="2" fill="#fff" opacity=".9"/>
+  </symbol>
+
+  <symbol id="i-sachet" viewBox="0 0 64 64">
+    <rect x="18" y="17" width="28" height="31" rx="2" fill="currentColor"/>
+    <path d="M16 11h32v7H16z" fill="currentColor" opacity=".7"/>
+    <path d="M16 47h32v7H16z" fill="currentColor" opacity=".7"/>
+    <circle cx="32" cy="32" r="7" fill="#fff" opacity=".92"/>
+  </symbol>
+
+  <symbol id="i-candybag" viewBox="0 0 64 64">
+    <path d="M15 18h34v30a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5z" fill="currentColor"/>
+    <path d="M13 10h38l-2 8H15z" fill="currentColor" opacity=".7"/>
+    <circle cx="25" cy="31" r="5" fill="#fff" opacity=".92"/>
+    <circle cx="38" cy="37" r="6" fill="#fff" opacity=".72"/>
+  </symbol>
+
+  <symbol id="i-gum" viewBox="0 0 64 64">
+    <rect x="19" y="13" width="26" height="38" rx="6" fill="currentColor"/>
+    <circle cx="27" cy="24" r="3.4" fill="#fff" opacity=".92"/>
+    <circle cx="37" cy="24" r="3.4" fill="#fff" opacity=".92"/>
+    <circle cx="27" cy="34" r="3.4" fill="#fff" opacity=".92"/>
+    <circle cx="37" cy="34" r="3.4" fill="#fff" opacity=".92"/>
+    <rect x="24" y="42" width="16" height="3" rx="1.5" fill="#fff" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-leaf" viewBox="0 0 64 64">
+    <path d="M51 11C28 12 14 26 14 43c0 5 2 9 5 12 1-21 14-34 31-40-15 8-24 21-26 39 21 2 33-12 33-31 0-5-2-9-6-12z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-veg" viewBox="0 0 64 64">
+    <circle cx="25" cy="38" r="15" fill="currentColor"/>
+    <circle cx="43" cy="35" r="11" fill="currentColor" opacity=".6"/>
+    <path d="M25 23c0-7 4-11 9-13-1 7-3 10-9 13z" fill="#2e7d32"/>
+  </symbol>
+
+  <symbol id="i-bowl" viewBox="0 0 64 64">
+    <rect x="7" y="22" width="50" height="7" rx="3.5" fill="currentColor" opacity=".62"/>
+    <path d="M10 29h44a22 22 0 0 1-22 22 22 22 0 0 1-22-22z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-cup" viewBox="0 0 64 64">
+    <path d="M14 22h30v18a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="currentColor"/>
+    <path d="M44 27h4a7 7 0 0 1 0 14h-4" fill="none" stroke="currentColor" stroke-width="4" opacity=".6"/>
+    <rect x="12" y="52" width="36" height="4" rx="2" fill="currentColor" opacity=".5"/>
+  </symbol>
+
+  <symbol id="i-sack" viewBox="0 0 64 64">
+    <path d="M18 20h28v28a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5z" fill="currentColor"/>
+    <path d="M18 20c2-6 6-9 14-9s12 3 14 9z" fill="currentColor" opacity=".7"/>
+    <rect x="24" y="30" width="16" height="11" rx="2" fill="#fff" opacity=".88"/>
+  </symbol>
+
+  <symbol id="i-sauce" viewBox="0 0 64 64">
+    <rect x="29" y="5" width="6" height="9" fill="currentColor" opacity=".6"/>
+    <path d="M24 14h16v34a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="currentColor"/>
+    <rect x="25" y="26" width="14" height="15" rx="2" fill="#fff" opacity=".92"/>
+  </symbol>
+
+  <symbol id="i-choco" viewBox="0 0 64 64">
+    <rect x="13" y="18" width="38" height="28" rx="3" fill="currentColor"/>
+    <path d="M26 18v28M38 18v28M13 32h38" stroke="#fff" stroke-width="2" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-cookie" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="19" fill="currentColor"/>
+    <circle cx="26" cy="26" r="3.2" fill="#fff" opacity=".6"/>
+    <circle cx="38" cy="30" r="2.6" fill="#fff" opacity=".6"/>
+    <circle cx="30" cy="39" r="2.6" fill="#fff" opacity=".6"/>
+  </symbol>
+
+  <symbol id="i-meat" viewBox="0 0 64 64">
+    <path d="M20 16c11-7 25-2 27 10 2 13-9 23-19 23-9 0-15-6-15-15 0-8 2-14 7-18z" fill="currentColor"/>
+    <circle cx="30" cy="32" r="7" fill="#fff" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-paw" viewBox="0 0 64 64">
+    <circle cx="20" cy="23" r="6" fill="currentColor"/>
+    <circle cx="33" cy="17" r="6" fill="currentColor"/>
+    <circle cx="46" cy="24" r="6" fill="currentColor"/>
+    <path d="M32 29c9 0 15 6 15 12s-7 9-15 9-15-3-15-9 6-12 15-12z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-babybottle" viewBox="0 0 64 64">
+    <path d="M29 4c1.5-1.6 4.5-1.6 6 0l-1 7h-4z" fill="currentColor" opacity=".55"/>
+    <rect x="26" y="10" width="12" height="7" rx="2" fill="currentColor" opacity=".72"/>
+    <rect x="22" y="17" width="20" height="38" rx="6" fill="currentColor"/>
+    <rect x="26" y="26" width="12" height="20" rx="2" fill="#fff" opacity=".88"/>
+  </symbol>
+
+  <symbol id="i-pill" viewBox="0 0 64 64">
+    <g transform="rotate(-35 32 32)">
+      <rect x="9" y="24" width="46" height="17" rx="8.5" fill="currentColor"/>
+      <path d="M32 24h14.5a8.5 8.5 0 0 1 0 17H32z" fill="#fff" opacity=".88"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-cleaner" viewBox="0 0 64 64">
+    <rect x="28" y="6" width="10" height="11" rx="2" fill="currentColor" opacity=".62"/>
+    <path d="M24 17h16a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V21a4 4 0 0 1 4-4z" fill="currentColor"/>
+    <rect x="24" y="28" width="16" height="13" rx="2" fill="#fff" opacity=".9"/>
+  </symbol>
+
+  <symbol id="i-home" viewBox="0 0 64 64">
+    <path d="M32 9l23 19H9z" fill="currentColor"/>
+    <rect x="15" y="28" width="34" height="25" rx="2" fill="currentColor" opacity=".7"/>
+    <rect x="27" y="37" width="10" height="16" rx="1" fill="#fff" opacity=".88"/>
+  </symbol>
+
+  <symbol id="i-cart" viewBox="0 0 24 24">
+    <path d="M3 3h2l2.6 12.6a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="20" r="1.6" fill="currentColor"/>
+    <circle cx="18" cy="20" r="1.6" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+</svg>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header">
+  <div class="shell">
+    <div class="header-inner">
+      <a href="#" class="logo">blink<span>it</span></a>
+
+      <div class="d-none d-md-block">
+        <div class="loc-title">Delivery in 25 minutes</div>
+        <div class="loc-sub">D-67, D Block, Sector 2, Noida, … ▾</div>
+      </div>
+
+      <label class="search-box">
+        <svg width="18" height="18"><use href="#i-search"></use></svg>
+        <input type="text" placeholder='Search "milk"'>
+      </label>
+
+      <a href="#" class="login-link">Login</a>
+
+      <button class="cart-btn" type="button">
+        <svg><use href="#i-cart"></use></svg> My Cart
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div>
+      <h1>Stock up on daily essentials</h1>
+      <p>Get farm-fresh goodness &amp; a range of exotic fruits, vegetables, eggs &amp; more</p>
+      <a href="#" class="btn btn-light">Shop Now</a>
+    </div>
+    <div class="hero-art">
+      <svg style="color:#ffd43b"><use href="#i-veg"></use></svg>
+      <svg style="color:#fff"><use href="#i-pouch"></use></svg>
+      <svg style="color:#ffe8a3"><use href="#i-eggs"></use></svg>
+      <svg style="color:#d3f9d8"><use href="#i-leaf"></use></svg>
+    </div>
+  </section>
+
+  <!-- ======================= PROMO CARDS ======================= -->
+  <div class="row g-3 mt-1">
+    <div class="col-12 col-md-4">
+      <div class="promo promo-1">
+        <div>
+          <h5>Pharmacy at<br>your doorstep!</h5>
+          <small>Cough syrups, pain relief sprays &amp; more</small>
+          <div class="promo-art">
+            <svg style="color:#fff"><use href="#i-pill"></use></svg>
+            <svg style="color:#ffe3e3"><use href="#i-spray"></use></svg>
+            <svg style="color:#c5f6fa"><use href="#i-sauce"></use></svg>
+          </div>
+        </div>
+        <a href="#" class="btn mt-3">Order Now</a>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="promo promo-2">
+        <div>
+          <h5>Pet care supplies<br>at your door</h5>
+          <small>Food, treats, toys &amp; more</small>
+          <div class="promo-art">
+            <svg style="color:#8d5524"><use href="#i-paw"></use></svg>
+            <svg style="color:#fff"><use href="#i-sack"></use></svg>
+            <svg style="color:#e67700"><use href="#i-bowl"></use></svg>
+          </div>
+        </div>
+        <a href="#" class="btn mt-3">Order Now</a>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="promo promo-3">
+        <div>
+          <h5>No time for<br>a diaper run?</h5>
+          <small>Get baby care essentials</small>
+          <div class="promo-art">
+            <svg style="color:#4dabf7"><use href="#i-babybottle"></use></svg>
+            <svg style="color:#fff"><use href="#i-box"></use></svg>
+            <svg style="color:#ffa8a8"><use href="#i-tub"></use></svg>
+          </div>
+        </div>
+        <a href="#" class="btn mt-3">Order Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= CATEGORIES ======================= -->
+  <section class="cat-grid">
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#2f9e44"><use href="#i-leaf"></use></svg></div><div class="cat-name">Paan Corner</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#1e88e5"><use href="#i-pouch"></use></svg></div><div class="cat-name">Dairy, Bread &amp; Eggs</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#f59f00"><use href="#i-veg"></use></svg></div><div class="cat-name">Fruits &amp; Vegetables</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#e03131"><use href="#i-bottle"></use></svg></div><div class="cat-name">Cold Drinks &amp; Juices</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#f08c00"><use href="#i-snack"></use></svg></div><div class="cat-name">Snacks &amp; Munchies</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#fa5252"><use href="#i-bowl"></use></svg></div><div class="cat-name">Breakfast &amp; Instant Food</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#7950f2"><use href="#i-choco"></use></svg></div><div class="cat-name">Sweet Tooth</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#d9480f"><use href="#i-cookie"></use></svg></div><div class="cat-name">Bakery &amp; Biscuits</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#a9601a"><use href="#i-cup"></use></svg></div><div class="cat-name">Tea, Coffee &amp; Milk Drinks</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#e8b004"><use href="#i-sack"></use></svg></div><div class="cat-name">Atta, Rice &amp; Dal</div></a>
+
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#f76707"><use href="#i-sauce"></use></svg></div><div class="cat-name">Masala, Oil &amp; More</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#c92a2a"><use href="#i-sauce"></use></svg></div><div class="cat-name">Sauces &amp; Spreads</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#e64980"><use href="#i-meat"></use></svg></div><div class="cat-name">Chicken, Meat &amp; Fish</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#37b24d"><use href="#i-leaf"></use></svg></div><div class="cat-name">Organic &amp; Healthy Living</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#4dabf7"><use href="#i-babybottle"></use></svg></div><div class="cat-name">Baby Care</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#1098ad"><use href="#i-pill"></use></svg></div><div class="cat-name">Pharma &amp; Wellness</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#2f9e44"><use href="#i-cleaner"></use></svg></div><div class="cat-name">Cleaning Essentials</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#7048e8"><use href="#i-home"></use></svg></div><div class="cat-name">Home &amp; Office</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#e8590c"><use href="#i-spray"></use></svg></div><div class="cat-name">Personal Care</div></a>
+    <a href="#" class="cat-tile"><div class="cat-img"><svg style="color:#845ef7"><use href="#i-paw"></use></svg></div><div class="cat-name">Pet Care</div></a>
+  </section>
+
+  <!-- ======================= DAIRY, BREAD & EGGS ======================= -->
+  <section>
+    <div class="row-head">
+      <h2>Dairy, Bread &amp; Eggs</h2>
+      <a href="#" class="see-all">see all</a>
+    </div>
+    <div class="scroller">
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#e4002b"><use href="#i-pouch"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Amul Gold Full Cream Milk</div>
+        <div class="p-qty">500 ml</div>
+        <div class="p-foot"><div class="p-price">₹38</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#0a7ec2"><use href="#i-pouch"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Amul Taaza Toned Milk</div>
+        <div class="p-qty">500 ml</div>
+        <div class="p-foot"><div class="p-price">₹31</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#e8467c"><use href="#i-pouch"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Amul Cow Milk</div>
+        <div class="p-qty">500 ml</div>
+        <div class="p-foot"><div class="p-price">₹33</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#1a9e4b"><use href="#i-tub"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Amul Masti Pouch Curd</div>
+        <div class="p-qty">380 g</div>
+        <div class="p-foot"><div class="p-price">₹37</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#ef4e84"><use href="#i-pouch"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Mother Dairy Cow Milk</div>
+        <div class="p-qty">500 ml</div>
+        <div class="p-foot"><div class="p-price">₹33</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#f0b429"><use href="#i-box"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Amul Salted Butter</div>
+        <div class="p-qty">100 g</div>
+        <div class="p-foot"><div class="p-price">₹66</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#d6336c"><use href="#i-carton"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Mother Dairy Milk</div>
+        <div class="p-qty">1 ltr</div>
+        <div class="p-foot"><div class="p-price">₹76</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#b4702a"><use href="#i-eggs"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Farm Fresh Brown Eggs</div>
+        <div class="p-qty">6 pcs</div>
+        <div class="p-foot"><div class="p-price">₹72</div><button class="add-btn">ADD</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= ROLLING PAPER & TOBACCO ======================= -->
+  <section>
+    <div class="row-head">
+      <h2>Rolling paper &amp; tobacco</h2>
+      <a href="#" class="see-all">see all</a>
+    </div>
+    <div class="scroller">
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#7cb342"><use href="#i-booklet"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Ultimate Rolling Paper with Filter Tips</div>
+        <div class="p-qty">32 pcs</div>
+        <div class="p-foot"><div class="p-price">₹90</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#8d5524"><use href="#i-cone"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Perfect Rolled Cones (Natural) - Bongchie</div>
+        <div class="p-qty">3 pcs</div>
+        <div class="p-foot"><div class="p-price">₹45</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#c99a4d"><use href="#i-cone"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Thins Pre-Rolled Rolling Paper - LIT</div>
+        <div class="p-qty">1 pack</div>
+        <div class="p-foot"><div class="p-price">₹25</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#b08b5a"><use href="#i-booklet"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Perforated Wide Tips Roach - Raw</div>
+        <div class="p-qty">50 pcs</div>
+        <div class="p-foot"><div class="p-price">₹50</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#2e86c1"><use href="#i-booklet"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Ultimate Rolling Paper with Filter Tips</div>
+        <div class="p-qty">32 pcs</div>
+        <div class="p-foot"><div class="p-price">₹80</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#8b6f47"><use href="#i-booklet"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Brown Classic Slim Rolling Paper (King)</div>
+        <div class="p-qty">32 pcs</div>
+        <div class="p-foot"><div class="p-price">₹80</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#a0522d"><use href="#i-cone"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Perfect Rolled Cones</div>
+        <div class="p-qty">6 pcs</div>
+        <div class="p-foot"><div class="p-price">₹90</div><button class="add-btn">ADD</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= SNACKS & MUNCHIES ======================= -->
+  <section>
+    <div class="row-head">
+      <h2>Snacks &amp; Munchies</h2>
+      <a href="#" class="see-all">see all</a>
+    </div>
+    <div class="scroller">
+
+      <div class="p-card">
+        <div class="p-badge">25%<br>OFF</div>
+        <div class="p-img"><svg style="color:#c0392b"><use href="#i-snack"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Red Rock Deli Kettle Chips (Basil Thai)</div>
+        <div class="p-qty">58 g</div>
+        <div class="p-foot"><div class="p-price">₹45<span class="p-mrp">₹60</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#7e57c2"><use href="#i-standpouch"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Protein Chef Rock Salt Peanuts (Roasted)</div>
+        <div class="p-qty">100 g</div>
+        <div class="p-foot"><div class="p-price">₹59</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">25%<br>OFF</div>
+        <div class="p-img"><svg style="color:#e0a106"><use href="#i-snack"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Red Rock Deli Baked Chips (Risotto) 40%</div>
+        <div class="p-qty">53 g</div>
+        <div class="p-foot"><div class="p-price">₹45<span class="p-mrp">₹60</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">62%<br>OFF</div>
+        <div class="p-img"><svg style="color:#2f9e44"><use href="#i-snack"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Moi Soi White Rice Paper (22cm)</div>
+        <div class="p-qty">100 g</div>
+        <div class="p-foot"><div class="p-price">₹71<span class="p-mrp">₹190</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">25%<br>OFF</div>
+        <div class="p-img"><svg style="color:#198754"><use href="#i-snack"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Red Rock Deli Baked Chips (Greek Salad)</div>
+        <div class="p-qty">53 g</div>
+        <div class="p-foot"><div class="p-price">₹45<span class="p-mrp">₹60</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">14%<br>OFF</div>
+        <div class="p-img"><svg style="color:#0b7285"><use href="#i-snack"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Kettle Studio Sharp Jalapenos &amp; Cream</div>
+        <div class="p-qty">60 g</div>
+        <div class="p-foot"><div class="p-price">₹42<span class="p-mrp">₹49</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">26%<br>OFF</div>
+        <div class="p-img"><svg style="color:#6d4c41"><use href="#i-snack"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Crax Truffle &amp; Cheese Corn Rings</div>
+        <div class="p-qty">55 g</div>
+        <div class="p-foot"><div class="p-price">₹44<span class="p-mrp">₹60</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= HOOKAH ======================= -->
+  <section>
+    <div class="row-head">
+      <h2>Hookah</h2>
+      <a href="#" class="see-all">see all</a>
+    </div>
+    <div class="scroller">
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#e74c3c"><use href="#i-roll"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Instant Ignite Magic Coal by Bongchie</div>
+        <div class="p-qty">10 pcs</div>
+        <div class="p-foot"><div class="p-price">₹80</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#c9a227"><use href="#i-standpouch"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Chief Commissioner Herbal Hookah Flavour</div>
+        <div class="p-qty">50 g</div>
+        <div class="p-foot"><div class="p-price">₹100</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#2e7d32"><use href="#i-jar"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Paan Mint Cigar Herbal Hookah Flavour</div>
+        <div class="p-qty">1 pc</div>
+        <div class="p-foot"><div class="p-price">₹100</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#343a40"><use href="#i-roll"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Premium Magic Coal By Stash Pro</div>
+        <div class="p-qty">10 pcs</div>
+        <div class="p-foot"><div class="p-price">₹100</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#3498db"><use href="#i-jar"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Brain Freeze Up Herbal Hookah Flavour</div>
+        <div class="p-qty">50 g</div>
+        <div class="p-foot"><div class="p-price">₹100</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#e8590c"><use href="#i-box"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Coconut Hookah Coal by Bongchie</div>
+        <div class="p-qty">250 g</div>
+        <div class="p-foot"><div class="p-price">₹180</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#8bc34a"><use href="#i-roll"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Mouth Filters by Bongchie</div>
+        <div class="p-qty">5 pcs</div>
+        <div class="p-foot"><div class="p-price">₹39</div><button class="add-btn">ADD</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= MOUTH FRESHENERS ======================= -->
+  <section>
+    <div class="row-head">
+      <h2>Mouth fresheners</h2>
+      <a href="#" class="see-all">see all</a>
+    </div>
+    <div class="scroller">
+
+      <div class="p-card">
+        <div class="p-badge">9%<br>OFF</div>
+        <div class="p-img"><svg style="color:#1e88e5"><use href="#i-spray"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Spraymintt Icymint Mouth Spray</div>
+        <div class="p-qty">15 g</div>
+        <div class="p-foot"><div class="p-price">₹90<span class="p-mrp">₹99</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#212529"><use href="#i-sachet"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Rajnigandha Silver Pearl Elaichi Freshener</div>
+        <div class="p-qty">4 g</div>
+        <div class="p-foot"><div class="p-price">₹72<span class="p-mrp">₹75</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#6d4c41"><use href="#i-jar"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Tulsi Royal Khajoor Plus Mouth Freshener</div>
+        <div class="p-qty">30 g</div>
+        <div class="p-foot"><div class="p-price">₹50</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#adb5bd"><use href="#i-tub"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Impact Sugar Free Mint Candies (Strong)</div>
+        <div class="p-qty">14 g</div>
+        <div class="p-foot"><div class="p-price">₹146<span class="p-mrp">₹150</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#343a40"><use href="#i-tub"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Impact Sugar Free Mint Candies (Fresh)</div>
+        <div class="p-qty">14 g</div>
+        <div class="p-foot"><div class="p-price">₹146<span class="p-mrp">₹150</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">6%<br>OFF</div>
+        <div class="p-img"><svg style="color:#74b816"><use href="#i-sachet"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Paancho Choco Paan Dates</div>
+        <div class="p-qty">30 g</div>
+        <div class="p-foot"><div class="p-price">₹47<span class="p-mrp">₹50</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#00897b"><use href="#i-spray"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Perfora Instant Mouth Freshener</div>
+        <div class="p-qty">10 ml</div>
+        <div class="p-foot"><div class="p-price">₹159</div><button class="add-btn">ADD</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= COLD DRINKS & JUICES ======================= -->
+  <section>
+    <div class="row-head">
+      <h2>Cold Drinks &amp; Juices</h2>
+      <a href="#" class="see-all">see all</a>
+    </div>
+    <div class="scroller">
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#39a0db"><use href="#i-bottle"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Bisleri Packaged Water</div>
+        <div class="p-qty">1 ltr</div>
+        <div class="p-foot"><div class="p-price">₹20</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#4caf50"><use href="#i-pouch"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Mother Dairy Tadka Salted Buttermilk</div>
+        <div class="p-qty">270 ml</div>
+        <div class="p-foot"><div class="p-price">₹10</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#2d9cdb"><use href="#i-multipack"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Bisleri Packaged Water</div>
+        <div class="p-qty">24 x 250 ml</div>
+        <div class="p-foot"><div class="p-price">₹144</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#74c0fc"><use href="#i-icebag"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Ice Cubes by Dras Ice</div>
+        <div class="p-qty">1 kg</div>
+        <div class="p-foot"><div class="p-price">₹75</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">5%<br>OFF</div>
+        <div class="p-img"><svg style="color:#e61a27"><use href="#i-bottle"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Coca-Cola Soft Drink</div>
+        <div class="p-qty">750 ml</div>
+        <div class="p-foot"><div class="p-price">₹38<span class="p-mrp">₹40</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">5%<br>OFF</div>
+        <div class="p-img"><svg style="color:#1b3a8c"><use href="#i-bottle"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Thums Up Soft Drink</div>
+        <div class="p-qty">750 ml</div>
+        <div class="p-foot"><div class="p-price">₹38<span class="p-mrp">₹40</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#f08c00"><use href="#i-tub"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Amul Lassi</div>
+        <div class="p-qty">250 ml</div>
+        <div class="p-foot"><div class="p-price">₹26</div><button class="add-btn">ADD</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= CANDIES & GUMS ======================= -->
+  <section>
+    <div class="row-head">
+      <h2>Candies &amp; Gums</h2>
+      <a href="#" class="see-all">see all</a>
+    </div>
+    <div class="scroller">
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#9c36b5"><use href="#i-candybag"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Chupa Chups Sour Bites Mixed Fruit Candy</div>
+        <div class="p-qty">66 g</div>
+        <div class="p-foot"><div class="p-price">₹34<span class="p-mrp">₹35</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#5c3317"><use href="#i-candybag"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Parle Melody Bigger Chocolaty Toffee</div>
+        <div class="p-qty">138 g</div>
+        <div class="p-foot"><div class="p-price">₹50</div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#2f9e44"><use href="#i-gum"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Orbit Spearmint Sugar Free Chewing Gum</div>
+        <div class="p-qty">19.8 g</div>
+        <div class="p-foot"><div class="p-price">₹48<span class="p-mrp">₹50</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-badge">10%<br>OFF</div>
+        <div class="p-img"><svg style="color:#74b816"><use href="#i-candybag"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Pulse Kachcha Aam Flavour Candy</div>
+        <div class="p-qty">190 g</div>
+        <div class="p-foot"><div class="p-price">₹54<span class="p-mrp">₹60</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#15aabf"><use href="#i-gum"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Happydent Wave Sugarfree Mint Chewing Gum</div>
+        <div class="p-qty">30.6 g</div>
+        <div class="p-foot"><div class="p-price">₹48<span class="p-mrp">₹50</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#e8590c"><use href="#i-gum"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Orbit Mixed Fruit Flavour Chewing Gum</div>
+        <div class="p-qty">19.8 g</div>
+        <div class="p-foot"><div class="p-price">₹48<span class="p-mrp">₹50</span></div><button class="add-btn">ADD</button></div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-img"><svg style="color:#8d4925"><use href="#i-jar"></use></svg></div>
+        <div class="p-time">⏱ 25 MINS</div>
+        <div class="p-name">Parle Melody Chocolaty Toffee Jar</div>
+        <div class="p-qty">276 g</div>
+        <div class="p-foot"><div class="p-price">₹100</div><button class="add-btn">ADD</button></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer">
+  <div class="shell">
+    <div class="row">
+
+      <div class="col-12 col-lg-4 mb-4">
+        <h6>Useful Links</h6>
+        <div class="row">
+          <div class="col-4">
+            <a href="#">Blog</a><a href="#">Privacy</a><a href="#">Terms</a>
+            <a href="#">FAQs</a><a href="#">Security</a><a href="#">Contact</a>
+          </div>
+          <div class="col-4">
+            <a href="#">Partner</a><a href="#">Franchise</a><a href="#">Seller</a>
+            <a href="#">Warehouse</a><a href="#">Deliver</a><a href="#">Resources</a>
+          </div>
+          <div class="col-4">
+            <a href="#">Recipes</a><a href="#">Bistro</a><a href="#">District</a>
+            <a href="#">Blinkit Ambulance</a><a href="#">Feeding India</a>
+            <a href="#">Eternal SBI Credit Card</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-8 mb-4">
+        <h6>Categories <a href="#" class="see-all d-inline" style="font-size:14px;">see all</a></h6>
+        <div class="row">
+          <div class="col-6 col-md-4">
+            <a href="#">Bath &amp; Body</a><a href="#">Beauty &amp; Cosmetics</a>
+            <a href="#">Health &amp; Pharma</a><a href="#">Atta, Rice &amp; Dal</a>
+            <a href="#">Bakery &amp; Biscuits</a><a href="#">Kitchenware &amp; Appliances</a>
+            <a href="#">Drinks &amp; Juices</a><a href="#">Sauces &amp; Spreads</a>
+            <a href="#">Home &amp; Lifestyle</a><a href="#">Stationery &amp; Games</a>
+            <a href="#">Rakhi Gifts</a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="#">Hair</a><a href="#">Feminine Hygiene</a>
+            <a href="#">Sexual Wellness</a><a href="#">Oil, Ghee &amp; Masala</a>
+            <a href="#">Dry Fruits &amp; Cereals</a><a href="#">Chips &amp; Namkeen</a>
+            <a href="#">Tea, Coffee &amp; Milk Drinks</a><a href="#">Paan Corner</a>
+            <a href="#">Cleaners &amp; Repellents</a><a href="#">Print Store</a>
+          </div>
+          <div class="col-6 col-md-4">
+            <a href="#">Skin &amp; Face</a><a href="#">Baby Care</a>
+            <a href="#">Vegetables &amp; Fruits</a><a href="#">Dairy, Bread &amp; Eggs</a>
+            <a href="#">Chicken, Meat &amp; Fish</a><a href="#">Sweets &amp; Chocolates</a>
+            <a href="#">Instant Food</a><a href="#">Ice Creams &amp; More</a>
+            <a href="#">Electronics</a><a href="#">E-Gift Cards</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<div class="legal">
+  <div class="shell">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>© Blink Commerce Private Limited, 2016-2026</div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="me-1">Download App</span>
+        <span class="store-badge">App Store</span>
+        <span class="store-badge">Google Play</span>
+      </div>
+
+      <div class="d-flex gap-2">
+        <span class="social">f</span>
+        <span class="social">𝕏</span>
+        <span class="social">in</span>
+        <span class="social">◎</span>
+        <span class="social">@</span>
+      </div>
+    </div>
+
+    <p class="mt-3 mb-0">
+      "Blinkit" is owned &amp; managed by "Blink Commerce Private Limited" and is not related, linked or
+      interconnected in whatsoever manner or nature, to "GROFFR.COM" which is a real estate services
+      business operated by "Redstone Consultancy Services Private Limited".
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
