@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo</title>
+    <!-- Link the stylesheet -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    
+    <div id="todo">TODO LIST</div>
+
+    <!-- Main wrapper: splits the screen into two panes side by side -->
+    <div class="container">
+
+        <!-- Left pane: form to add a new task -->
+        <section class="pane left">
+            <h2>Add Task</h2>
+            <!-- Single-line box for the task title -->
+            <input type="text" id="title" placeholder="Title">
+            <!-- Multi-line box for the task description -->
+            <textarea id="description" placeholder="Description" rows="5"></textarea>
+            <!-- Button that saves the task -->
+            <button id="saveBtn">Save Task</button>
+        </section>
+
+        <!-- Right pane: shows all saved tasks -->
+        <section class="pane right">
+            <h2>Task List</h2>
+            <!-- Task cards are added here by app.js -->
+            <div id="taskList"></div>
+        </section>
+    </div>
+
+    <!-- Load the JavaScript after the page elements exist -->
+    <script src="./app.js"></script>
+</body>
+</html>
