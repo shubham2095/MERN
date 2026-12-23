@@ -80,6 +80,12 @@ for(let item of data)
     descBox.innerText = item.desc
     delBtn.innerText = "X"
 
+    if(item.isCompleted)
+    {
+        titleBox.style.textDecoration = "line-through"
+        descBox.style.textDecoration = "line-through"
+    }
+
 
     textBox.append(titleBox, descBox)
     btnBox.append(delBtn, isCompletedCheckbox)
