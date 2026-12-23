@@ -3,37 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo</title>
-    <!-- Link the stylesheet -->
-    <link rel="stylesheet" href="./style.css">
+    <title>Todolist</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <div id="todo">TODO LIST</div>
 
-    <!-- Main wrapper: splits the screen into two panes side by side -->
-    <div class="container">
+    <div id="container">
 
-        <!-- Left pane: form to add a new task -->
-        <section class="pane left">
-            <h2>Add Task</h2>
-            <!-- Single-line box for the task title -->
-            <input type="text" id="title" placeholder="Title">
-            <!-- Multi-line box for the task description -->
-            <textarea id="description" placeholder="Description" rows="5"></textarea>
-            <!-- Button that saves the task -->
-            <button id="saveBtn">Save Task</button>
-        </section>
+        <h1>Todolist</h1>
 
-        <!-- Right pane: shows all saved tasks -->
-        <section class="pane right">
-            <h2>Task List</h2>
-            <!-- Task cards are added here by app.js -->
-            <div id="taskList"></div>
-        </section>
+        <div id="todolist-container">
+
+            <div id="form-container">
+
+
+                <div id="form">
+                    <div style="display: flex; flex-direction: column; width: 80%;">
+                        <label for="title">Title</label>
+                        <input id="title"  type="text">
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; width: 80%;">
+                        <label for="desc">Description</label>
+                        <textarea id="desc"  type="text"></textarea>
+                    </div>
+
+                    <button id="btn">
+                        Add Task
+                    </button>
+                </div>
+
+
+            </div>
+            <div id="display"></div>
+
+        </div>
     </div>
 
-    <!-- Load the JavaScript after the page elements exist -->
+
     <script src="./app.js"></script>
+    
 </body>
 </html>

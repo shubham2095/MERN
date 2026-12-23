@@ -1,143 +1,84 @@
-/* Include padding and border in each element's width/height */
-* {
-    box-sizing: border-box;
+#todolist-container{
+    display: flex;
 }
 
-/* Remove default page margin and set the font */
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    /* Stack the header on top and the panes below, filling the screen */
+#form-container, #display{
+    /* border: 1px solid black; */
+    height: 90vh;
+    width: 50vw;
+}
+
+#form-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#form{
+    border: 1px solid black;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    align-items: center;
+    height: 50%;
+    justify-content: space-evenly;
+    width: 70%;
+    border-radius: 50px;
 }
 
-/* Top header bar with the app title */
-#todo {
-    padding: 18px 20px;
-    text-align: center;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    color: #fff;
-    background: #1c36a1;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-}
-
-/* Place the two panes side by side, filling the space under the header */
-.container {
+.card{
     display: flex;
-    flex: 1;
-    min-height: 0; /* lets the right pane scroll instead of stretching the page */
-}
-
-/* Each pane takes equal width (50/50) */
-.pane {
-    flex: 1;
-    padding: 20px;
-}
-
-/* Left pane: light blue background with a divider line on the right */
-.left {
-    background: #f0f4ff;
-    border-right: 2px solid #ccd;
-}
-
-/* Title input and description box: full width, stacked vertically */
-.left input,
-.left textarea {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 12px;
-    font-size: 16px;
-    font-family: inherit;
-    border: 1px solid #aab;
-    border-radius: 6px;
-}
-
-/* Description box can only be resized up/down */
-.left textarea {
-    resize: vertical;
-}
-
-/* Save button styling */
-.left button {
-    padding: 10px 20px;
-    font-size: 16px;
-    color: #fff;
-    background: #3b5bdb;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-/* Darker button colour when the mouse is over it */
-.left button:hover {
-    background: #2f4ac0;
-}
-
-/* Right pane: white background, scrolls when the list gets long */
-.right {
-    background: #fff;
-    overflow-y: auto;
-}
-
-/* One saved task card: checkbox | text | X button in a row */
-.task {
-    display: flex;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
-    padding: 12px 16px;
-    margin-bottom: 12px;
-    border: 1px solid #ccd;
-    border-radius: 6px;
-    background: #fafbff;
+    gap: 16px;
+    margin: 16px;
+    padding: 16px 20px;
+    border: 1px solid black;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Checkbox on the left of the card */
-.task input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    margin-top: 2px;
-    cursor: pointer;
-}
-
-/* Title + description fill the space between checkbox and X */
-.task-text {
+.textbox{
     flex: 1;
     min-width: 0;
-    overflow-wrap: anywhere;
 }
 
-/* X button on the right of the card */
-.task .delete {
+.titlebox{
+    margin: 0 0 6px 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    overflow-wrap: break-word;
+}
+
+.descbox{
+    margin: 0;
+    color: #555;
+    overflow-wrap: break-word;
+}
+
+.btnbox{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.delbtn{
+    width: 30px;
+    height: 30px;
     border: none;
-    background: transparent;
-    color: #888;
-    font-size: 18px;
+    border-radius: 50%;
+    background-color: #e74c3c;
+    color: white;
+    font-weight: bold;
     cursor: pointer;
 }
 
-/* X turns red on hover */
-.task .delete:hover {
-    color: #e03131;
+.delbtn:hover{
+    background-color: #c0392b;
 }
 
-/* Done task: grey out and cross out the text */
-.task.done .task-text {
-    opacity: 0.5;
-    text-decoration: line-through;
-}
-
-/* Task title inside a card */
-.task h3 {
-    margin: 0 0 6px;
-}
-
-/* Task description inside a card; keep the user's line breaks */
-.task p {
-    margin: 0;
-    white-space: pre-wrap;
+.iscompletedcheckbox{
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
 }
